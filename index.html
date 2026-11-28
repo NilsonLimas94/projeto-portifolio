@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070709" />
+  <title>Nilson Limas Junior — Desenvolvedor Front-End</title>
+  <meta
+    name="description"
+    content="Portfólio Front-End de Nilson Limas Junior, estudante de ADS desenvolvendo interfaces web de alta precisão com HTML, CSS e JavaScript puro."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nilson Limas Junior — Portfólio Front-End" />
+  <meta
+    property="og:description"
+    content="9 projetos práticos em HTML, CSS e JavaScript puro com foco em interface, interatividade e código limpo."
+  />
+
+  <!-- Fontes limpas (Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Folha de estilos modular -->
+  <link rel="stylesheet" href="src/presentation/styles/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Atmosfera visual: Foil Drift WebGL + malha arquitetural sutil -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <canvas class="ambient-backdrop__canvas" data-foil-canvas></canvas>
+    <div class="ambient-backdrop__aurora">
+      <span class="ambient-orb ambient-orb--cyan"></span>
+      <span class="ambient-orb ambient-orb--blue"></span>
+      <span class="ambient-orb ambient-orb--teal"></span>
+    </div>
+    <div class="ambient-backdrop__grid"></div>
+    <div class="ambient-backdrop__perspective"></div>
+  </div>
+
+  <!-- Bloco 4: Navegação Superior -->
+  <header class="site-header" data-slot="header" aria-label="Navegação principal"></header>
+
+  <main id="conteudo-principal">
+    <!-- Blocos 4 e 5: Hero + Card de Identidade + Vitrine de Projetos -->
+    <section id="projetos" class="hero-showcase" aria-labelledby="hero-titulo">
+      <div class="container">
+        <div class="hero-grid" data-slot="hero"></div>
+        <div id="vitrine-projetos" class="showcase-strip" data-slot="vitrine-secundaria" aria-label="Demais projetos da vitrine"></div>
+      </div>
+    </section>
+
+    <!-- Bloco 6: Stack Técnica -->
+    <section id="stack" class="section" aria-labelledby="titulo-stack">
+      <div class="container" data-slot="stack"></div>
+    </section>
+
+    <!-- Bloco 6: Sobre -->
+    <section id="sobre" class="section" aria-labelledby="titulo-sobre">
+      <div class="container" data-slot="sobre"></div>
+    </section>
+
+    <!-- Bloco 6: Contato -->
+    <section id="contato" class="section" aria-labelledby="titulo-contato">
+      <div class="container" data-slot="contato"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-slot="footer"></footer>
+
+  <!-- Composition Root em ES Module nativo -->
+  <script type="module" src="src/presentation/main.js"></script>
+</body>
+</html>

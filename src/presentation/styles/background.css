@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Atmosfera de Fundo — Aurora Fluida + Malha Arquitetural Viva (#070709)
+   ========================================================================== */
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--color-bg-deep);
+}
+
+/* Canvas WebGL Foil Drift (metal líquido ondulando em tempo real) */
+.ambient-backdrop__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+
+.ambient-backdrop__canvas.is-ready {
+  opacity: 1;
+}
+
+/* Quando o WebGL está ativo, desliga totalmente a aurora blur(88px) para zero custo extra */
+.ambient-backdrop__canvas.is-ready + .ambient-backdrop__aurora {
+  display: none;
+}
+
+/* Aurora fluida em movimento orgânico lento (GPU transform) */
+.ambient-backdrop__aurora {
+  position: absolute;
+  inset: -12%;
+  filter: blur(88px);
+  opacity: 0.72;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.ambient-orb--blue {
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  top: -12%;
+  right: -6%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 139, 253, 0.28) 0%,
+    rgba(29, 78, 168, 0.12) 48%,
+    transparent 72%
+  );
+  animation: orbDriftA 22s ease-in-out infinite alternate;
+}
+
+.ambient-orb--cyan {
+  width: 44vw;
+  height: 44vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: 10%;
+  left: -8%;
+  background: radial-gradient(
+    circle,
+    rgba(66, 214, 196, 0.2) 0%,
+    rgba(24, 118, 128, 0.08) 50%,
+    transparent 74%
+  );
+  animation: orbDriftB 19s ease-in-out infinite alternate;
+}
+
+.ambient-orb--teal {
+  width: 48vw;
+  height: 48vw;
+  max-width: 680px;
+  max-height: 680px;
+  bottom: -16%;
+  left: 28%;
+  background: radial-gradient(
+    circle,
+    rgba(38, 132, 214, 0.2) 0%,
+    rgba(22, 92, 138, 0.08) 52%,
+    transparent 74%
+  );
+  animation: orbDriftC 26s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6vw, 5vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2vw, 11vh, 0) scale(0.96);
+  }
+}
+
+@keyframes orbDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7vw, 6vh, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(4vw, -4vh, 0) scale(0.95);
+  }
+}
+
+@keyframes orbDriftC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, -7vh, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(6vw, -3vh, 0) scale(0.98);
+  }
+}
+
+/* Luz fria estrutural fixa para manter o contraste do Hero */
+.ambient-backdrop__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      62% 52% at 86% 18%,
+      rgba(76, 157, 255, 0.14) 0%,
+      rgba(42, 74, 128, 0.05) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      46% 38% at 18% 24%,
+      rgba(66, 214, 196, 0.08) 0%,
+      rgba(66, 214, 196, 0.02) 48%,
+      transparent 75%
+    );
+}
+
+/* Malha arquitetural fina (linhas verticais e horizontais de 64px) */
+.ambient-backdrop__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(
+    ellipse 90% 76% at 50% 36%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 58%,
+    transparent 95%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 76% at 50% 36%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 58%,
+    transparent 95%
+  );
+}
+
+/* Plano de malha em perspectiva arquitetural (estático na CPU enquanto o WebGL anima na GPU) */
+.ambient-backdrop__perspective {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: 46vh;
+  height: 58vh;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(680px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.72) 28%,
+    rgba(0, 0, 0, 0.32) 72%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.72) 28%,
+    rgba(0, 0, 0, 0.32) 72%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb,
+  .ambient-backdrop__perspective {
+    animation: none !important;
+  }
+}

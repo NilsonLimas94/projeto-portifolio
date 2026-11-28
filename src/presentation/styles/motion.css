@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Coreografia de Transições por Seção (100% GPU Compositor-Only)
+   - Apenas transform + opacity (zero blur, zero repaint, zero perda de FPS)
+   - Cada seção tem sua assinatura visual própria com delay e suavidade longos
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SEÇÃO 1 — HERO: Lado esquerdo entra primeiro -> Lado direito chega depois
+   -------------------------------------------------------------------------- */
+.js-motion-ready:not(.is-hero-settled) .hero-copy > * {
+  opacity: 0;
+  transform: translate3d(-38px, 8px, 0);
+}
+
+.js-motion-ready:not(.is-hero-settled) .identity-card {
+  opacity: 0;
+  transform: translate3d(46px, 0, 0) scale(0.97);
+}
+
+.js-motion-ready:not(.is-hero-settled) .featured-card {
+  opacity: 0;
+  transform: translate3d(46px, 24px, 0) scale(0.95);
+}
+
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .hero-copy > *,
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .identity-card,
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .featured-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity var(--duration-cinematic) var(--ease-cinematic),
+    transform var(--duration-cinematic) var(--ease-cinematic);
+}
+
+/* Lado esquerdo: cascata cadenciada */
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .hero-copy > :nth-child(1) { transition-delay: 80ms; }
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .hero-copy > :nth-child(2) { transition-delay: 240ms; }
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .hero-copy > :nth-child(3) { transition-delay: 420ms; }
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .hero-copy > :nth-child(4) { transition-delay: 580ms; }
+
+/* Lado direito: entra depois que o lado esquerdo já se apresentou */
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .identity-card { transition-delay: 720ms; }
+.js-motion-ready.is-hero-entered:not(.is-hero-settled) .featured-card { transition-delay: 980ms; }
+
+/* --------------------------------------------------------------------------
+   SISTEMA BASE DE REVELAÇÃO POR SEÇÃO (1 IntersectionObserver, dispara 1 vez)
+   -------------------------------------------------------------------------- */
+.js-motion-ready [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--duration-slow) var(--ease-cinematic),
+    transform var(--duration-slow) var(--ease-cinematic);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Variante padrão suave (cabeçalhos de seção) */
+.js-motion-ready [data-reveal="rise"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+/* SEÇÃO 2 — VITRINE 02..09: Giro 3D elegante no espaço (cartas se alinhando) */
+.js-motion-ready [data-reveal="spin-left"] {
+  transform: perspective(1000px) rotateY(-26deg) rotateX(10deg) translate3d(0, 36px, 0) scale(0.92);
+  transform-origin: center center;
+}
+
+.js-motion-ready [data-reveal="spin-right"] {
+  transform: perspective(1000px) rotateY(26deg) rotateX(10deg) translate3d(0, 36px, 0) scale(0.92);
+  transform-origin: center center;
+}
+
+/* SEÇÃO 3 — STACK (#stack): Painéis 3D erguendo-se em perspectiva frontal */
+.js-motion-ready [data-reveal="tilt-up"] {
+  transform: perspective(1100px) rotateX(26deg) translate3d(0, 48px, 0) scale(0.93);
+  transform-origin: center bottom;
+}
+
+/* SEÇÃO 4 — SOBRE (#sobre): Convergência espelhada (esquerda <-> direita) */
+.js-motion-ready [data-reveal="slide-left"] {
+  transform: translate3d(-52px, 0, 0) rotateZ(-1.4deg);
+}
+
+.js-motion-ready [data-reveal="slide-right"] {
+  transform: translate3d(52px, 0, 0) rotateZ(1.4deg);
+}
+
+/* SEÇÃO 5 — CONTATO (#contato): Expansão do painel + giro suave dos canais */
+.js-motion-ready [data-reveal="zoom-panel"] {
+  transform: translate3d(0, 40px, 0) scale(0.95);
+}
+
+.js-motion-ready [data-reveal="flip-card"] {
+  transform: perspective(950px) rotateY(-18deg) translate3d(0, 30px, 0) scale(0.94);
+}
+
+/* Estado final neutro (idêntico para todas as variantes) */
+.js-motion-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   MENU MOBILE ORIGIN-AWARE DROPDOWN (Transitions.dev 05-menu-dropdown)
+   -------------------------------------------------------------------------- */
+.t-dropdown {
+  transform-origin: top right;
+  transform: scale(var(--dropdown-pre-scale));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity var(--dropdown-open-dur) var(--dropdown-ease),
+    visibility 0s linear var(--dropdown-open-dur);
+}
+
+.t-dropdown[data-origin="top-right"] { transform-origin: top right; }
+.t-dropdown[data-origin="top-center"] { transform-origin: top center; }
+
+.t-dropdown.is-open {
+  transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity var(--dropdown-open-dur) var(--dropdown-ease),
+    visibility 0s linear 0s;
+}
+
+.t-dropdown.is-closing {
+  transform: scale(var(--dropdown-closing-scale));
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-close-dur) var(--dropdown-ease),
+    opacity var(--dropdown-close-dur) var(--dropdown-ease),
+    visibility 0s linear var(--dropdown-close-dur);
+}
+
+/* Cross-fade limpo dos ícones do botão menu mobile */
+.menu-toggle {
+  position: relative;
+}
+
+.menu-toggle__icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity var(--duration-quick) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+.menu-toggle__icon--close {
+  opacity: 0;
+  transform: scale(0.78) rotate(-45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon--open {
+  opacity: 0;
+  transform: scale(0.78) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon--close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* --------------------------------------------------------------------------
+   SUCCESS CHECK NO BOTÃO COPIAR E-MAIL (Transitions.dev 10-success-check)
+   -------------------------------------------------------------------------- */
+.contact-card__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.t-success-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: scale(0.6) rotate(-18deg);
+  transition:
+    width var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    transform var(--check-dur) var(--check-ease-bob);
+}
+
+.t-success-check svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.t-success-check[data-state="in"] {
+  width: 16px;
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.t-success-check[data-state="in"] svg path {
+  animation: t-check-draw var(--check-dur) var(--ease-smooth-out) var(--check-path-delay) forwards;
+}
+
+@keyframes t-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MICRO-TRANSIÇÕES GPU (Badges, Rodapé, Header Scrolled)
+   -------------------------------------------------------------------------- */
+.tech-badge {
+  transition:
+    transform var(--duration-fast) var(--ease-bounce),
+    border-color var(--duration-quick) var(--ease-smooth-out);
+}
+
+.tech-badge:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.site-footer__nav a {
+  position: relative;
+}
+
+.site-footer__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-accent-cyan);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+.site-footer__nav a:hover::after,
+.site-footer__nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-header {
+  isolation: isolate;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -34px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 7, 9, 0.76) 0%,
+    rgba(7, 7, 9, 0.5) 36%,
+    rgba(7, 7, 9, 0.2) 68%,
+    rgba(7, 7, 9, 0.04) 86%,
+    transparent 100%
+  );
+  transition: opacity 620ms var(--ease-smooth-out);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVIDADE (deslocamento lateral reduzido no mobile = zero overflow)
+   Aplicado SOMENTE no estado inicial antes da entrada (:not(.is-hero-entered) / :not(.is-revealed))
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .js-motion-ready:not(.is-hero-entered):not(.is-hero-settled) .hero-copy > * {
+    transform: translate3d(-18px, 10px, 0);
+  }
+
+  .js-motion-ready:not(.is-hero-entered):not(.is-hero-settled) .identity-card,
+  .js-motion-ready:not(.is-hero-entered):not(.is-hero-settled) .featured-card {
+    transform: translate3d(18px, 14px, 0) scale(0.97);
+  }
+
+  .js-motion-ready [data-reveal="slide-left"]:not(.is-revealed) {
+    transform: translate3d(-22px, 0, 0);
+  }
+
+  .js-motion-ready [data-reveal="slide-right"]:not(.is-revealed) {
+    transform: translate3d(22px, 0, 0);
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .github-pill {
+    min-height: 44px;
+    padding-inline: 0.9rem;
+  }
+
+  .status-pill {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.85rem;
+  }
+
+  .hero-copy__title {
+    font-size: 2.05rem;
+  }
+
+  .contact-panel {
+    padding: 1.35rem;
+  }
+}
+
+/* Guard obrigatório de acessibilidade (Transitions.dev) */
+@media (prefers-reduced-motion: reduce) {
+  .js-motion-ready .hero-copy > *,
+  .js-motion-ready .identity-card,
+  .js-motion-ready .featured-card,
+  .js-motion-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .t-dropdown,
+  .menu-toggle__icon,
+  .t-success-check,
+  .tech-badge,
+  .site-footer__nav a::after,
+  .site-header::before {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .t-success-check[data-state="in"] svg path {
+    stroke-dashoffset: 0 !important;
+  }
+}

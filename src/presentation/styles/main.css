@@ -1,0 +1,10 @@
+/* Ponto de entrada modular de estilos (Camada de Apresentação) */
+@import './tokens.css';
+@import './base.css';
+@import './background.css';
+@import './header.css';
+@import './hero.css';
+@import './showcase.css';
+@import './sections.css';
+@import './motion.css';
+@import './effects.css';

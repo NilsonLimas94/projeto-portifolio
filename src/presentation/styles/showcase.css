@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Vitrine de Projetos — Destaque (01) + Grade Secundária (02 -> 09)
+   ========================================================================== */
+
+/* Card de Destaque na coluna direita do Hero */
+.featured-card {
+  border-radius: var(--radius-lg);
+  background: rgba(13, 16, 23, 0.84);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.featured-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-highlight);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.featured-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Barra superior estilo janela (3 pontos sutis como na referência) */
+.featured-card__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.72rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.window-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.window-dot:first-child {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.featured-card__badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-cyan);
+}
+
+/* Área de mídia do destaque */
+.featured-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  margin: 0.75rem 0.75rem 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0a0d14;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.featured-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.featured-card:hover .featured-card__image {
+  transform: scale(1.03);
+}
+
+/* Rodapé do card de destaque */
+.featured-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.15rem 1.15rem;
+}
+
+.featured-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.featured-card__title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.featured-card__description {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-stack-seal {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
+.featured-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.featured-card__cta svg {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.featured-card:hover .featured-card__cta {
+  border-color: var(--color-accent-cyan);
+  color: #ffffff;
+}
+
+.featured-card:hover .featured-card__cta svg {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   Faixa / Grade dos Demais 8 Projetos (02 -> 09)
+   ========================================================================== */
+
+.showcase-strip {
+  margin-top: clamp(2.25rem, 4.2vw, 3.25rem);
+}
+
+.showcase-strip__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.showcase-strip__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.showcase-strip__title {
+  font-size: clamp(1.15rem, 2vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.showcase-strip__counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.project-card {
+  border-radius: var(--radius-md);
+  background: rgba(13, 16, 23, 0.82);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-highlight);
+  background: var(--color-surface-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.7rem;
+  gap: 0.8rem;
+}
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #0a0d14;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.03);
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  flex: 1;
+  padding: 0 0.2rem 0.2rem;
+}
+
+.project-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.project-card__title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.project-card__arrow {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.project-card:hover .project-card__arrow {
+  color: var(--color-accent-cyan);
+  transform: translate(2px, -2px);
+}
+
+.project-card__description {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card__body .project-stack-seal {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+/* Fallback elegante quando a imagem do projeto ainda não foi colada na pasta */
+.preview-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(76, 157, 255, 0.16), transparent 58%),
+    linear-gradient(180deg, rgba(16, 20, 29, 0.95) 0%, rgba(9, 11, 16, 0.98) 100%);
+}
+
+.preview-fallback__code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-cyan);
+}
+
+.preview-fallback__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.preview-fallback__hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+/* Responsividade da grade de projetos */
+@media (max-width: 1080px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

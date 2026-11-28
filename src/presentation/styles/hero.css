@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Hero & Widget de Identidade (Card Lateral)
+   Fidelidade visual ao layout escuro de referência
+   ========================================================================== */
+
+.hero-showcase {
+  padding-top: clamp(1.5rem, 3.2vw, 2.75rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+/* Coluna Esquerda: Copy & CTAs */
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(0.5rem, 2.5vw, 2rem);
+}
+
+/* Badge de disponibilidade */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(28, 68, 84, 0.34);
+  border: 1px solid rgba(90, 206, 201, 0.3);
+  box-shadow: var(--shadow-glow-cyan), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #cbe9f2;
+}
+
+.status-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-status-available);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+  flex-shrink: 0;
+}
+
+/* H1 principal */
+.hero-copy__title {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
+  color: var(--color-text-primary);
+  max-width: 15ch;
+}
+
+.hero-copy__accent {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtítulo */
+.hero-copy__subtitle {
+  margin-top: 1.35rem;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 30rem;
+}
+
+/* Botões do Hero */
+.hero-copy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn--primary {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.12);
+}
+
+.btn--primary:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(255, 255, 255, 0.2);
+}
+
+.btn--secondary {
+  background: rgba(15, 18, 24, 0.74);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn--secondary:hover {
+  background: rgba(25, 30, 40, 0.88);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+}
+
+/* Coluna Direita: Card de Identidade + Slot do Destaque 01 */
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.identity-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.25rem 1.45rem;
+  border-radius: var(--radius-lg);
+  background: rgba(13, 16, 23, 0.84);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.identity-card:hover {
+  border-color: var(--color-border-highlight);
+}
+
+.identity-card__avatar-wrap {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(76, 157, 255, 0.28));
+  flex-shrink: 0;
+}
+
+.identity-card__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  background-color: var(--color-bg-elevated);
+}
+
+.identity-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.identity-card__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+}
+
+.identity-card__role {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #b7c2d4;
+}
+
+.identity-card__location {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.identity-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+/* Badges semânticos (HTML, CSS, JS) */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.58rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.tech-badge--html {
+  background: var(--badge-html-bg);
+  border-color: var(--badge-html-border);
+  color: var(--badge-html-text);
+}
+
+.tech-badge--css {
+  background: var(--badge-css-bg);
+  border-color: var(--badge-css-border);
+  color: var(--badge-css-text);
+}
+
+.tech-badge--js {
+  background: var(--badge-js-bg);
+  border-color: var(--badge-js-border);
+  color: var(--badge-js-text);
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-copy {
+    padding-top: 0.5rem;
+  }
+
+  .hero-copy__title {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 520px) {
+  .identity-card {
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+
+  .identity-card__avatar-wrap {
+    width: 66px;
+    height: 66px;
+  }
+
+  .hero-copy__actions {
+    width: 100%;
+  }
+
+  .hero-copy__actions .btn {
+    flex: 1 1 100%;
+  }
+}

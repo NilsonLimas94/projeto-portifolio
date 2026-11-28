@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Camada de Vida e Micro-interações (inspirada no OriginKit + Transitions.dev)
+   ========================================================================== */
+
+/* Canvas da malha arquitetural viva */
+.ambient-backdrop__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 1. Pílula deslizante do menu cápsula */
+.nav-pill {
+  position: relative;
+}
+
+.nav-pill__list {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-pill__link {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-pill__link.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.nav-pill__indicator {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0;
+  width: 0;
+  opacity: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+  transition: transform var(--duration-base) var(--ease-smooth-out),
+    width var(--duration-base) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out);
+}
+
+/* 2. Radar pulse no ponto verde "Disponível para oportunidades" */
+.status-pill__dot {
+  position: relative;
+}
+
+.status-pill__dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(52, 211, 153, 0.72);
+  animation: statusRadar 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes statusRadar {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* 3. Shimmer luminoso elegante em "alta precisão" */
+.hero-copy__accent {
+  background: linear-gradient(
+    100deg,
+    #42d6c4 0%,
+    #4c9dff 38%,
+    #9beeff 50%,
+    #4c9dff 62%,
+    #42d6c4 100%
+  );
+  background-size: 230% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: accentShimmer 7s linear infinite;
+}
+
+@keyframes accentShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 230% center;
+  }
+}
+
+/* 4. Spotlight radial acompanhando o cursor sobre todos os cards */
+.has-spotlight {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.has-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(96, 184, 255, 0.14),
+    rgba(66, 214, 196, 0.05) 42%,
+    transparent 72%
+  );
+  transition: opacity var(--duration-base) var(--ease-smooth-out);
+  z-index: 2;
+}
+
+.has-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Borda superior iluminada sutil no hover do card */
+.has-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    rgba(130, 216, 255, 0.55),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity var(--duration-base) var(--ease-smooth-out);
+  z-index: 3;
+}
+
+.has-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* 5. Botões magnéticos com reflexo luminoso fino (Shimmer Sweep) */
+.btn--primary,
+.btn--secondary,
+.github-pill {
+  position: relative;
+  overflow: hidden;
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+}
+
+.btn--primary:hover,
+.btn--secondary:hover,
+.github-pill:hover {
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) - 2px), 0);
+}
+
+.btn--primary::after,
+.btn--secondary::after,
+.github-pill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 620ms var(--ease-out);
+}
+
+.btn--primary::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(76, 157, 255, 0.25) 50%,
+    transparent 100%
+  );
+}
+
+.btn--primary:hover::after,
+.btn--secondary:hover::after,
+.github-pill:hover::after {
+  left: 145%;
+}
+
+/* Respeito rigoroso a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .status-pill__dot::after,
+  .hero-copy__accent {
+    animation: none !important;
+  }
+
+  .nav-pill__indicator {
+    transition: none !important;
+  }
+
+  .has-spotlight::before,
+  .has-spotlight::after {
+    display: none;
+  }
+}
