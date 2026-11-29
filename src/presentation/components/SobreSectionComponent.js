@@ -1,18 +1,48 @@
 import { escapeHtml } from '../utils/dom.js';
 
+const ESTADOS_FOCO = Object.freeze([
+  'Foco atual • Desenvolvedor Front-End',
+  'Formação • ADS na Universidade Uníntese',
+  'Próximo passo • Evolução para Full Stack',
+]);
+
 /**
  * Componente de Apresentação: SobreSectionComponent
- * Renderiza a seção #sobre com a biografia oficial e fatos reais do portfólio.
+ * Card editorial dividido: metade dedicada à fotografia de retrato e
+ * metade ao texto com revelação cadenciada por frases e rotação suave de foco.
  *
  * @param {HTMLElement} container
  * @param {{
  *   autor: import('../../domain/entities/PerfilAutor.js').PerfilAutor,
- *   totalProjetos: number,
- *   horaAtualBRT: string
+ *   totalProjetos: number
  * }} props
  */
-export function renderSobreSection(container, { autor, totalProjetos, horaAtualBRT }) {
+export function renderSobreSection(container, { autor, totalProjetos }) {
   const totalFormatado = String(totalProjetos).padStart(2, '0');
+
+  // Quebra a biografia do domínio em frases para revelação escalonada limpa
+  const frases = autor.biografiaSobre
+    .split(/(?<=\.)\s+/)
+    .map((frase) => frase.trim())
+    .filter(Boolean);
+
+  const frasesHtml = frases
+    .map(
+      (frase) => `
+        <p class="about-story__sentence" data-about-sentence>${escapeHtml(frase)}</p>
+      `
+    )
+    .join('');
+
+  const estadosHtml = ESTADOS_FOCO.map(
+    (texto, index) => `
+      <span
+        class="about-rotator__item ${index === 0 ? 'is-current' : ''}"
+        data-rotator-item
+        aria-hidden="${index === 0 ? 'false' : 'true'}"
+      >${escapeHtml(texto)}</span>
+    `
+  ).join('');
 
   container.innerHTML = `
     <div class="section__header">
@@ -20,54 +50,49 @@ export function renderSobreSection(container, { autor, totalProjetos, horaAtualB
       <h2 id="titulo-sobre" class="section__title">Fundamentos reais antes de qualquer atalho.</h2>
     </div>
 
-    <div class="about-grid">
-      <div class="about-card about-card--story">
-        <p class="about-story__text">${escapeHtml(autor.biografiaSobre)}</p>
-
-        <dl class="about-facts" aria-label="Resumo objetivo do portfólio">
-          <div class="about-fact">
-            <dt class="about-fact__label">Projetos publicados</dt>
-            <dd class="about-fact__value" data-count-to="${escapeHtml(String(totalProjetos))}">${escapeHtml(totalFormatado)}</dd>
-          </div>
-          <div class="about-fact">
-            <dt class="about-fact__label">Stack base</dt>
-            <dd class="about-fact__value">HTML • CSS • JS</dd>
-          </div>
-          <div class="about-fact">
-            <dt class="about-fact__label">Formação</dt>
-            <dd class="about-fact__value">ADS</dd>
-          </div>
-        </dl>
+    <article class="about-split">
+      <div class="about-split__media" data-about-media>
+        <img
+          class="about-split__photo"
+          src="${escapeHtml(autor.fotoPerfil)}"
+          alt="Retrato de ${escapeHtml(autor.nomeCompleto)}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="about-split__media-fade" aria-hidden="true"></div>
       </div>
 
-      <aside class="about-card about-card--specs" aria-label="Informações profissionais">
-        <h3 class="about-specs__title">Perfil rápido</h3>
-        <dl class="about-specs__list">
-          <div class="about-specs__row">
-            <dt>Nome</dt>
-            <dd>${escapeHtml(autor.nomeCompleto)}</dd>
+      <div class="about-split__body">
+        <div class="about-rotator" data-about-rotator aria-live="off">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <div class="about-rotator__track">
+            ${estadosHtml}
           </div>
-          <div class="about-specs__row">
-            <dt>Atuação</dt>
-            <dd>${escapeHtml(autor.cargoFormacao)}</dd>
-          </div>
-          <div class="about-specs__row">
-            <dt>Base</dt>
-            <dd>${escapeHtml(autor.cidadeEstadoPais)}</dd>
-          </div>
-          <div class="about-specs__row">
-            <dt>Fuso horário</dt>
-            <dd>${escapeHtml(autor.fusoHorario)} <span class="about-specs__time" data-live-brt>(${escapeHtml(horaAtualBRT)})</span></dd>
-          </div>
-          <div class="about-specs__row">
-            <dt>Status</dt>
-            <dd class="about-specs__status">
-              <span class="status-pill__dot" aria-hidden="true"></span>
-              <span>Disponível para oportunidades</span>
-            </dd>
-          </div>
-        </dl>
-      </aside>
-    </div>
+        </div>
+
+        <div class="about-story__flow">
+          ${frasesHtml}
+        </div>
+
+        <div class="about-split__footer">
+          <dl class="about-facts" aria-label="Resumo objetivo do portfólio">
+            <div class="about-fact">
+              <dt class="about-fact__label">Projetos publicados</dt>
+              <dd class="about-fact__value" data-count-to="${escapeHtml(String(totalProjetos))}">${escapeHtml(totalFormatado)}</dd>
+            </div>
+            <div class="about-fact">
+              <dt class="about-fact__label">Stack base</dt>
+              <dd class="about-fact__value">HTML • CSS • JS</dd>
+            </div>
+            <div class="about-fact">
+              <dt class="about-fact__label">Formação</dt>
+              <dd class="about-fact__value">ADS</dd>
+            </div>
+          </dl>
+
+          <a class="about-specs__cta" href="#contato">Vamos conversar →</a>
+        </div>
+      </div>
+    </article>
   `;
 }

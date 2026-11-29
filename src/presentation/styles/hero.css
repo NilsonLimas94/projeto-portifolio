@@ -158,9 +158,10 @@
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  padding: 2px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(76, 157, 255, 0.28));
+  border: 2px solid rgba(130, 195, 255, 0.32);
   flex-shrink: 0;
+  overflow: hidden;
+  transition: border-color var(--duration-base) var(--ease-smooth-out);
 }
 
 .identity-card__avatar {
@@ -168,8 +169,19 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 24%;
+  transform: scale(1.38);
+  transform-origin: 50% 26%;
   background-color: var(--color-bg-elevated);
+  transition: transform var(--duration-medium) var(--ease-smooth-out);
+}
+
+.identity-card__avatar-wrap:hover {
+  border-color: rgba(66, 214, 196, 0.65);
+}
+
+.identity-card__avatar-wrap:hover .identity-card__avatar {
+  transform: scale(1.62);
 }
 
 .identity-card__body {
@@ -251,15 +263,26 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .identity-card {
-    padding: 1.1rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1.25rem;
     gap: 1rem;
   }
 
   .identity-card__avatar-wrap {
-    width: 66px;
-    height: 66px;
+    width: 88px;
+    height: 88px;
+  }
+
+  .identity-card__body {
+    align-items: center;
+  }
+
+  .identity-card__badges {
+    justify-content: center;
   }
 
   .hero-copy__actions {

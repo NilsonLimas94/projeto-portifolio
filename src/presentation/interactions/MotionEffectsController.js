@@ -31,6 +31,7 @@ export function iniciarEfeitosVisuais() {
 
   iniciarTransicoesDeEntrada();
   iniciarContadorSobre();
+  iniciarRotacaoTextoSobre();
 
   if (ponteiroFino) {
     iniciarSpotlightNosCards();
@@ -95,14 +96,22 @@ function iniciarTransicoesDeEntrada() {
     delay: 140 + idx * 150,
   }));
 
-  // Seção 4 (Sobre): Convergência espelhada (card da esquerda entra primeiro, depois o da direita)
-  registrar('.about-card--story', () => ({
+  // Seção 4 (Sobre): Retrato entra pela esquerda e frases entram em cascata pela direita
+  registrar('[data-about-media]', () => ({
     tipo: 'slide-left',
-    delay: 120,
+    delay: 80,
   }));
-  registrar('.about-card--specs', () => ({
+  registrar('[data-about-rotator]', () => ({
     tipo: 'slide-right',
-    delay: 380,
+    delay: 180,
+  }));
+  registrar('[data-about-sentence]', (_el, idx) => ({
+    tipo: 'slide-right',
+    delay: 300 + idx * 190,
+  }));
+  registrar('.about-split__footer', () => ({
+    tipo: 'rise',
+    delay: 640,
   }));
 
   // Seção 5 (Contato): Expansão do painel + giro suave dos 3 canais em cascata
@@ -207,7 +216,7 @@ function iniciarSpotlightNosCards() {
     '.featured-card',
     '.project-card',
     '.stack-card',
-    '.about-card',
+    '.about-split',
     '.contact-card',
   ].join(', ');
 
@@ -290,4 +299,44 @@ function iniciarContadorSobre() {
   );
 
   observer.observe(elemento);
+}
+
+/**
+ * 5. Rotação suave de frases de foco na seção Sobre (Text States Swap — GPU-only).
+ * Pausa automaticamente no hover e quando a aba está oculta.
+ */
+function iniciarRotacaoTextoSobre() {
+  const container = document.querySelector('[data-about-rotator]');
+  if (!container) return;
+
+  const itens = Array.from(container.querySelectorAll('[data-rotator-item]'));
+  if (itens.length < 2) return;
+
+  let indice = 0;
+  let pausado = false;
+
+  container.addEventListener('mouseenter', () => { pausado = true; });
+  container.addEventListener('mouseleave', () => { pausado = false; });
+
+  window.setInterval(() => {
+    if (pausado || document.hidden) return;
+
+    const atual = itens[indice];
+    const proximoIndice = (indice + 1) % itens.length;
+    const proximo = itens[proximoIndice];
+
+    atual.classList.remove('is-current');
+    atual.classList.add('is-leaving');
+    atual.setAttribute('aria-hidden', 'true');
+
+    proximo.classList.remove('is-leaving');
+    proximo.classList.add('is-current');
+    proximo.setAttribute('aria-hidden', 'false');
+
+    window.setTimeout(() => {
+      atual.classList.remove('is-leaving');
+    }, 600);
+
+    indice = proximoIndice;
+  }, 3600);
 }

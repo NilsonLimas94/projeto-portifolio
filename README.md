@@ -32,8 +32,8 @@ Desenvolvido **exclusivamente com HTML, CSS e JavaScript puro** (zero frameworks
 
 * **Identidade Visual de Alta Precisão:** tema escuro profundo (`#070709`), malha arquitetural fina, superfícies translúcidas com bordas `1px`, acento ciano→azul (`#42d6c4` → `#4c9dff`) e layout 100% responsivo (desktop, tablet e mobile).
 * **Fundo Animado *Foil Drift* em WebGL Puro:** shader GLSL próprio de folha metálica líquida reagindo suavemente ao cursor, otimizado na GPU (sem Three.js) com fallback automático para aurora CSS.
-* **Coreografia de Transições por Seção:** cada seção possui sua própria entrada suave (Hero assimétrico esquerda→direita, Vitrine em giro 3D, Stack em painéis erguendo-se, Sobre em convergência espelhada e Contato em cascata), 100% *compositor-only* (`transform` e `opacity`).
-* **Interações Refinadas:** menu cápsula com pílula deslizante contínua + Scroll-Spy via `IntersectionObserver`, spotlight de cursor nos cards, botões magnéticos, relógio ao vivo no fuso `BRT`, menu mobile *origin-aware* e cópia rápida de e-mail com *Success Check* SVG animado.
+* **Coreografia de Transições por Seção:** cada seção possui sua própria entrada suave (Hero assimétrico esquerda→direita, Vitrine em giro 3D, Stack em painéis erguendo-se, Sobre em card editorial dividido com retrato à esquerda + frases em cascata e *Text States Swap* contínuo à direita, e Contato em cascata), 100% *compositor-only* (`transform` e `opacity`).
+* **Interações Refinadas:** menu cápsula com pílula deslizante contínua + Scroll-Spy via `IntersectionObserver`, spotlight de cursor nos cards, botões magnéticos, zoom suave no hover dos retratos, menu mobile *origin-aware* e cópia rápida de e-mail com *Success Check* SVG animado.
 * **Resiliência e Segurança:** proteção contra XSS via `escapeHtml`, validação de URLs seguras (`https:` / `mailto:`) na camada de domínio e *graceful degradation* para imagens e WebGL.
 
 ---

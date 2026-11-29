@@ -3,8 +3,8 @@ import { ICONS } from '../utils/icons.js';
 
 /**
  * Componente de Apresentação: ContatoSectionComponent
- * Renderiza a seção #contato a partir das entidades CanalContato do PerfilAutor,
- * incluindo cópia rápida acessível para o e-mail oficial.
+ * Renderiza a seção #contato em cards horizontais compactos e simétricos:
+ * ícone + informações lado a lado e ação discreta alinhada à direita.
  *
  * @param {HTMLElement} container
  * @param {import('../../domain/entities/PerfilAutor.js').PerfilAutor} autor
@@ -16,47 +16,66 @@ export function renderContatoSection(container, autor) {
       const iconeSvg = ICONS[canal.icone] || ICONS.arrowUpRight;
       const ehEmail = canal.url.ehEmail;
 
+      if (ehEmail) {
+        return `
+          <article class="contact-card">
+            <div class="contact-card__top">
+              <div class="contact-card__brand">
+                <span class="contact-card__icon contact-card__icon--${escapeHtml(canal.icone)}">${iconeSvg}</span>
+                <span class="contact-card__label">${escapeHtml(canal.rotulo)}</span>
+              </div>
+
+              <button
+                type="button"
+                class="contact-card__copy-pill"
+                data-copy-email="${escapeHtml(canal.valorExibido)}"
+                aria-label="Copiar endereço de e-mail ${escapeHtml(canal.valorExibido)}"
+              >
+                <span class="t-success-check" data-state="out" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M4.5 10.5L8.2 14.2L15.8 6.5"
+                      stroke="currentColor"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span data-copy-label>Copiar</span>
+              </button>
+            </div>
+
+            <a
+              class="contact-card__value-link"
+              href="${escapeHtml(nav.href)}"
+              target="${escapeHtml(nav.target)}"
+              aria-label="Enviar e-mail para ${escapeHtml(canal.valorExibido)}"
+            >
+              ${escapeHtml(canal.valorExibido)}
+            </a>
+          </article>
+        `;
+      }
+
       return `
         <article class="contact-card">
           <a
-            class="contact-card__link"
+            class="contact-card__full-link"
             href="${escapeHtml(nav.href)}"
             target="${escapeHtml(nav.target)}"
             ${nav.rel ? `rel="${escapeHtml(nav.rel)}"` : ''}
             aria-label="${escapeHtml(canal.rotulo)}: ${escapeHtml(canal.valorExibido)}"
           >
-            <div class="contact-card__head">
-              <span class="contact-card__icon">${iconeSvg}</span>
+            <div class="contact-card__top">
+              <div class="contact-card__brand">
+                <span class="contact-card__icon contact-card__icon--${escapeHtml(canal.icone)}">${iconeSvg}</span>
+                <span class="contact-card__label">${escapeHtml(canal.rotulo)}</span>
+              </div>
               <span class="contact-card__arrow" aria-hidden="true">${ICONS.arrowUpRight}</span>
             </div>
-            <span class="contact-card__label">${escapeHtml(canal.rotulo)}</span>
             <span class="contact-card__value">${escapeHtml(canal.valorExibido)}</span>
           </a>
-          ${
-            ehEmail
-              ? `
-                <button
-                  type="button"
-                  class="contact-card__copy"
-                  data-copy-email="${escapeHtml(canal.valorExibido)}"
-                  aria-label="Copiar endereço de e-mail ${escapeHtml(canal.valorExibido)}"
-                >
-                  <span class="t-success-check" data-state="out" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M4.5 10.5L8.2 14.2L15.8 6.5"
-                        stroke="currentColor"
-                        stroke-width="2.1"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span data-copy-label>Copiar e-mail</span>
-                </button>
-              `
-              : ''
-          }
         </article>
       `;
     })
@@ -121,7 +140,7 @@ function configurarCopiaDeEmail(container) {
         temp.remove();
       }
 
-      if (rotulo) rotulo.textContent = 'E-mail copiado!';
+      if (rotulo) rotulo.textContent = 'Copiado!';
       botao.classList.add('is-copied');
 
       if (check && checkPath) {
@@ -135,7 +154,7 @@ function configurarCopiaDeEmail(container) {
 
       window.clearTimeout(timeoutId);
       timeoutId = window.setTimeout(() => {
-        if (rotulo) rotulo.textContent = 'Copiar e-mail';
+        if (rotulo) rotulo.textContent = 'Copiar';
         botao.classList.remove('is-copied');
         if (check && checkPath) {
           check.setAttribute('data-state', 'out');
